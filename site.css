@@ -956,6 +956,7 @@ img { display: block; max-width: 100% }
 }
 .c-item:hover .c-ico { background:var(--teal) }
 .c-t { font-weight:600; font-size:14px; margin-bottom:3px }
+.contact-method { text-decoration:underline; text-underline-offset:3px }
 .c-v { color:var(--tx2); font-size:13.5px }
 .call-card {
   background:linear-gradient(120deg,rgba(0,191,199,.08),rgba(33,89,224,.08));
@@ -1029,6 +1030,11 @@ img { display: block; max-width: 100% }
   font-size:52px; line-height:1; letter-spacing:-2px; margin-bottom:4px;
 }
 .plan-price sup { font-size:20px; font-weight:400; color:var(--tx2); vertical-align:super }
+.price-period, .price-start {
+  font-family:var(--fb); font-size:15px; font-weight:500; letter-spacing:normal; color:var(--tx2);
+}
+.price-period { margin-left:3px }
+.price-start { display:block; margin-bottom:5px }
 .plan-cadence { color:var(--tx2); font-size:13px; margin-bottom:28px }
 .plan-div { height:1px; background:var(--bdr); margin:24px 0 }
 .plan-feats {
