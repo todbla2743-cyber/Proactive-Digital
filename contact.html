@@ -167,9 +167,10 @@
         </div>
       </div>
       <div class="rv-r">
-        <form class="cform" name="proactive-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitForm(event)">
+        <form id="inquiry" class="cform" name="proactive-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitForm(event)">
           <input type="hidden" name="form-name" value="proactive-contact"/>
           <p style="display:none"><label>Don't fill this out if you're human: <input name="bot-field"/></label></p>
+          <h2 id="plan-inquiry-title" hidden></h2>
           <div class="fr">
             <div class="fg"><label for="first-name">First Name</label><input type="text" name="first-name" id="first-name" placeholder="Your first name" required/></div>
             <div class="fg"><label for="last-name">Last Name</label><input type="text" name="last-name" id="last-name" placeholder="Your last name" required/></div>
@@ -185,12 +186,36 @@
               <option>Payments, Booking or Ordering</option>
               <option>Digital Business Systems &amp; Automation</option>
               <option>Ongoing Digital Partnership</option>
+              <optgroup label="Monthly support plans">
+                <option data-plan="website-care">Website Care · $50/month</option>
+                <option data-plan="growth-support">Growth Support · $95/month</option>
+                <option data-plan="digital-partner">Digital Partner · starting at $175/month</option>
+              </optgroup>
               <option>Not sure yet — recommend the right fit</option>
             </select>
           </div>
           <div class="fg"><label for="message">Tell Us About Your Business</label><textarea name="message" id="message" rows="4" placeholder="What do you do, who are your customers, and what would you like your digital presence or process to do better?"></textarea></div>
           <button type="submit" class="btn btn-p fsub">Start the Conversation →</button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p></form>
+        <script>
+          (() => {
+            const field = document.getElementById('package');
+            const heading = document.getElementById('plan-inquiry-title');
+            const slug = new URLSearchParams(location.search).get('plan');
+            const requested = Array.from(field.options).find(option => option.dataset.plan === slug);
+            if (requested) field.value = requested.value;
+
+            function showSelectedPlan() {
+              const selected = field.selectedOptions[0];
+              heading.hidden = !selected.dataset.plan;
+              heading.textContent = selected.dataset.plan ? 'Ask Todd about ' + selected.label : '';
+            }
+
+            showSelectedPlan();
+            field.addEventListener('change', showSelectedPlan);
+            window.addEventListener('pageshow', showSelectedPlan);
+          })();
+        </script>
         <div id="fsuccess" tabindex="-1" role="status">
           <div class="ok">✅</div>
           <div class="ft">Message Sent!</div>
