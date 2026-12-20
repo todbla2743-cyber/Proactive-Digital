@@ -23,6 +23,7 @@ files=(
   analytics.css
   _redirects
   angels-case-study.html
+  burlington-nc-web-design.html
   anume-case-study.html
   design-fusion-case-study.html
   googleebb70eb34089121f.html
