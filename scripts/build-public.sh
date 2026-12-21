@@ -25,6 +25,18 @@ files=(
   angels-case-study.html
   burlington-nc-web-design.html
   anume-case-study.html
+  content-manager.html
+  content-manager.js
+  content-manager.css
+  img/cm-bowl.webp
+  img/cm-exterior.webp
+  img/cm-flower1.webp
+  img/cm-flower2.webp
+  img/cm-flower3.webp
+  img/cm-house.webp
+  img/cm-patio.webp
+  img/cm-toast.webp
+  img/cm-waffle.webp
   design-fusion-case-study.html
   googleebb70eb34089121f.html
   img/angels-desktop.jpg
