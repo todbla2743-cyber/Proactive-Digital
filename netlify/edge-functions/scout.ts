@@ -1,6 +1,6 @@
-// The hosted Lab requires the owner's ChatGPT account. This shortcut neither
-// handles credentials nor connects the public site to private records.
-const lab = "https://proactive-lab-3-review.todbla2743.chatgpt.site/lab31#overview";
+// Always start at the dedicated password form, independent of ChatGPT sign-in.
+// This shortcut never processes credentials or reads private Lab records.
+const lab = "https://proactive-lab-access.todbla2743.chatgpt.site/#signin";
 
 export default function scout(request: Request): Response {
   const headers = new Headers({

@@ -2,14 +2,15 @@ import test from 'node:test'
 import {strict as assert} from 'node:assert'
 import {readFileSync} from 'node:fs'
 import route,{config} from '../netlify/edge-functions/scout.ts'
-const target='https://proactive-lab-3-review.todbla2743.chatgpt.site/lab31#overview'
-test('Website shortcut opens only the private Lab, with no visitor parameters or stored reply',()=>{
+const target='https://proactive-lab-access.todbla2743.chatgpt.site/#signin'
+test('Website shortcut opens the password form, with no visitor parameters or stored reply',()=>{
   assert.deepEqual(config.path,['/scout','/scout/'])
   for (const path of config.path)for(const method of ['GET','HEAD']){
     const req=new Request('https://getproactivedigital.com'+path+'?from=website#activity',{method})
     const r=route(req)
     assert.equal(r.status,302)
     assert.equal(r.headers.get('Location'),target)
+    assert.doesNotMatch(r.headers.get('Location'),/lab-3-review|lab-32-review|signin-with-chatgpt|\/open/)
     assert.equal(r.headers.get('Cache-Control'),'private, no-store')
     assert.match(r.headers.get('X-Robots-Tag'),/noindex/)
     assert.equal(r.headers.get('Referrer-Policy'),'no-referrer')
