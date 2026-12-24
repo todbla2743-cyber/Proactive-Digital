@@ -2,7 +2,7 @@ import test from 'node:test'
 import {strict as assert} from 'node:assert'
 import {readFileSync} from 'node:fs'
 import route,{config} from '../netlify/edge-functions/scout.ts'
-const target='https://proactive-lab-3-review.todbla2743.chatgpt.site/#home'
+const target='https://proactive-lab-3-review.todbla2743.chatgpt.site/lab31#overview'
 test('Website shortcut opens only the private Lab, with no visitor parameters or stored reply',()=>{
   assert.deepEqual(config.path,['/scout','/scout/'])
   for (const path of config.path)for(const method of ['GET','HEAD']){
@@ -26,3 +26,29 @@ test('Shortcut and classic dashboard paths are separate',()=>{
   assert.ok(['/lab','/lab.html','/.netlify/functions/lab-crm'].every(path=>file.includes('"'+path+'"')&&!config.path.includes(path)))
 })
 
+
+
+import vm from 'node:vm'
+test('The public footer has no visible Lab or lock link and opens only on three quick taps', () => {
+  const home=readFileSync(new URL('../index.html',import.meta.url),'utf8')
+  const footer=home.slice(home.lastIndexOf('<footer'))
+  assert.doesNotMatch(footer.split('</footer>')[0],/private lab|\/scout|\bLab\b|<svg/i)
+  assert.match(footer,/<button [^>]*id="copyright"[^>]*>© 2026 · Veteran-owned/)
+  const src=footer.split('<script id="copyright-actions">')[1].split('</script>')[0]
+  const events={},calls=[]
+  let clock=0
+  const target={addEventListener(k,fn){events[k]=fn},contains(x){return x===target}}
+  const doc={...target,getElementById:id=>id==='copyright'?target:null}
+  vm.runInNewContext(src,{
+    document:doc,window:target,location:{assign:p=>calls.push(p)},performance:{now:()=>clock}
+  })
+  events.click();clock+=240;events.click()
+  assert.equal(calls.length,0)
+  clock+=2300;events.click();events.click()
+  events.pointerdown({target:{}});events.click()
+  events.visibilitychange();events.click();events.blur()
+  assert.equal(calls.length,0)
+  events.click();clock+=220;events.click();clock+=560;events.click()
+  assert.deepEqual(calls,['/scout'])
+  events.click();events.click();assert.equal(calls.length,1)
+})
